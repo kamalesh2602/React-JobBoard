@@ -3,6 +3,7 @@ import { Link, NavLink, Route, Routes } from 'react-router-dom'
 import Dashboard from './pages/Dashboard'
 import AddJob from './pages/AddJob'
 import Jobs from './pages/Jobs'
+import JobDetails from './pages/JobDetails'
 
 function App() {
 
@@ -17,6 +18,7 @@ function App() {
         <Route path='/' element={<Dashboard/>} />
         <Route path='/addjob' element={<AddJob/>}></Route>
         <Route path='/jobs' element={<Jobs/>}></Route>
+        <Route path='/jobs/:id' element={<JobDetails/>}></Route>
       </Routes>
     </>
   )
