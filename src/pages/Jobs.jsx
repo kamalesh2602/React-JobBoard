@@ -40,6 +40,7 @@ function Jobs() {
         onChange={(e) =>
           setSearchTerm(e.target.value)
         }
+        className="search-bar"
       />
 
       <select
@@ -56,7 +57,7 @@ function Jobs() {
       </select>
 
       <hr />
-
+      <div className="jobs-grid">
       {filteredJobs.length === 0 ? (
         <p>No jobs found.</p>
       ) : (
@@ -68,6 +69,7 @@ function Jobs() {
           />
         ))
       )}
+      </div>
     </>
   );
 }

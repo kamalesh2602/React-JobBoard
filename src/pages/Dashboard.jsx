@@ -29,12 +29,14 @@ function Dashboard() {
   return (
     <>
       <h1>Dashboard</h1>
+      <div className="stats-grid">
+        <p className="stat-card">Total Jobs: {stats.total}</p>
+        <p className="stat-card">Applied: {stats.applied}</p>
+        <p className="stat-card">Interview: {stats.interview}</p>
+        <p className="stat-card">Rejected: {stats.rejected}</p>
+        <p className="stat-card">Offer: {stats.offer}</p>
+      </div>
 
-      <p>Total Jobs: {stats.total}</p>
-      <p>Applied: {stats.applied}</p>
-      <p>Interview: {stats.interview}</p>
-      <p>Rejected: {stats.rejected}</p>
-      <p>Offer: {stats.offer}</p>
     </>
   );
 }
