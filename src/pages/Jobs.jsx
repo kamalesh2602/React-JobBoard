@@ -1,35 +1,15 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
+import JobCard from "../components/JobCard";
 
-const jobs = [
-  {
-    id: 1,
-    company: "Google",
-    status: "Applied"
-  },
-  {
-    id: 2,
-    company: "Amazon",
-    status: "Interview"
-  },
-  {
-    id: 3,
-    company: "Microsoft",
-    status: "Rejected"
-  },
-  {
-    id: 4,
-    company: "Meta",
-    status: "Offer"
-  }
-];
-
-function Jobs() {
+function Jobs({ jobs }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
 
-  const filteredJobs = useMemo(() => {
-    console.log("Filtering jobs...");
+  const deleteJob = useCallback((id) => {
+    console.log("Deleting", id);
+  }, []);
 
+  const filteredJobs = useMemo(() => {
     return jobs.filter((job) => {
       const matchesSearch = job.company
         .toLowerCase()
@@ -41,7 +21,7 @@ function Jobs() {
 
       return matchesSearch && matchesStatus;
     });
-  }, [searchTerm, statusFilter]);
+  }, [jobs, searchTerm, statusFilter]);
 
   return (
     <>
@@ -67,13 +47,17 @@ function Jobs() {
 
       <hr />
 
-      {filteredJobs.map((job) => (
-        <div key={job.id}>
-          <p>
-            {job.company} - {job.status}
-          </p>
-        </div>
-      ))}
+      {filteredJobs.length === 0 ? (
+        <p>No jobs found.</p>
+      ) : (
+        filteredJobs.map((job, index) => (
+          <JobCard
+            key={index}
+            company={job.company}
+            onDelete={deleteJob}
+          />
+        ))
+      )}
     </>
   );
 }

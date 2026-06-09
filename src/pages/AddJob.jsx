@@ -1,6 +1,6 @@
 import { useForm } from "react-hook-form";
 
-function AddJob() {
+function AddJob({addJob}) {
   const {
     register,
     handleSubmit,
@@ -13,7 +13,8 @@ function AddJob() {
   });
 
   function onSubmit(data) {
-    console.log(data);
+    addJob(data);
+    console.log(data)
   }
 
   return (
