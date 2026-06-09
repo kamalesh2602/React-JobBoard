@@ -1,20 +1,20 @@
 import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
+import { useJobs } from "../context/JobContext";
 
-function AddJob({addJob}) {
+function AddJob() {
+  const { addJob } = useJobs();
+  const navigate = useNavigate();
+
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm({
-    defaultValues: {
-    company: "Google",
-    role: "Frontend Developer"
-  }
-  });
+  } = useForm();
 
   function onSubmit(data) {
     addJob(data);
-    console.log(data)
+    navigate("/jobs");
   }
 
   return (
@@ -24,13 +24,11 @@ function AddJob({addJob}) {
       <form onSubmit={handleSubmit(onSubmit)}>
         <div>
           <input
-            type="text"
             placeholder="Company"
             {...register("company", {
               required: "Company is required",
             })}
           />
-
           {errors.company && (
             <p>{errors.company.message}</p>
           )}
@@ -38,13 +36,11 @@ function AddJob({addJob}) {
 
         <div>
           <input
-            type="text"
             placeholder="Role"
             {...register("role", {
               required: "Role is required",
             })}
           />
-
           {errors.role && (
             <p>{errors.role.message}</p>
           )}
@@ -72,7 +68,7 @@ function AddJob({addJob}) {
           <input
             type="date"
             {...register("appliedDate", {
-              required: "Applied date is required",
+              required: "Date is required",
             })}
           />
 

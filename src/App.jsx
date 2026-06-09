@@ -1,56 +1,28 @@
-import { useState } from 'react';
-import { Link, NavLink, Route, Routes } from 'react-router-dom';
+import { NavLink, Route, Routes } from "react-router-dom";
 
-import Dashboard from './pages/Dashboard';
-import AddJob from './pages/AddJob';
-import Jobs from './pages/Jobs';
-import JobDetails from './pages/JobDetails';
+import Dashboard from "./pages/Dashboard";
+import AddJob from "./pages/AddJob";
+import Jobs from "./pages/Jobs";
+import EditJob from "./pages/EditJob";
+import JobDetails from "./pages/JobDetails";
 
 function App() {
-  const [jobs, setJobs] = useState([]);
-
-  console.log("Current Jobs:", jobs);
-
-  function addJob(job) {
-    setJobs((prev) => [...prev, job]);
-  }
-
   return (
     <>
       <nav>
-        <Link to="/">Dashboard</Link>
-        <Link to="/addjob">Add Job</Link>
-
-        <NavLink
-          to="/jobs"
-          className={({ isActive }) =>
-            isActive ? "active" : "inactive"
-          }
-        >
-          Jobs
-        </NavLink>
+        <NavLink to="/">Dashboard</NavLink>{" "}
+        <NavLink to="/addjob">Add Job</NavLink>{" "}
+        <NavLink to="/jobs">Jobs</NavLink>
       </nav>
 
+      <hr />
+
       <Routes>
-        <Route
-          path="/"
-          element={<Dashboard />}
-        />
-
-        <Route
-          path="/addjob"
-          element={<AddJob addJob={addJob} />}
-        />
-
-        <Route
-          path="/jobs"
-          element={<Jobs jobs={jobs} />}
-        />
-
-        <Route
-          path="/jobs/:id"
-          element={<JobDetails />}
-        />
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/addjob" element={<AddJob />} />
+        <Route path="/jobs" element={<Jobs />} />
+        <Route path="/jobs/:id" element={<JobDetails />} />
+        <Route path="/jobs/edit/:id" element={<EditJob />} />
       </Routes>
     </>
   );

@@ -1,56 +1,18 @@
 import { useMemo } from "react";
-
-const jobs = [
-  {
-    id: 1,
-    company: "Google",
-    status: "Applied"
-  },
-  {
-    id: 2,
-    company: "Amazon",
-    status: "Interview"
-  },
-  {
-    id: 3,
-    company: "Microsoft",
-    status: "Rejected"
-  },
-  {
-    id: 4,
-    company: "Meta",
-    status: "Offer"
-  },
-  {
-    id: 5,
-    company: "Netflix",
-    status: "Applied"
-  }
-];
+import { useJobs } from "../context/JobContext";
 
 function Dashboard() {
-  const stats = useMemo(() => {
-    console.log("Calculating dashboard stats...");
+  const { jobs } = useJobs();
 
+  const stats = useMemo(() => {
     return jobs.reduce(
       (acc, job) => {
         acc.total++;
 
-        if (job.status === "Applied") {
-          acc.applied++;
-        }
-
-        if (job.status === "Interview") {
-          acc.interview++;
-        }
-
-        if (job.status === "Rejected") {
-          acc.rejected++;
-        }
-
-        if (job.status === "Offer") {
-          acc.offer++;
-        }
+        if (job.status === "Applied") acc.applied++;
+        if (job.status === "Interview") acc.interview++;
+        if (job.status === "Rejected") acc.rejected++;
+        if (job.status === "Offer") acc.offer++;
 
         return acc;
       },
@@ -62,7 +24,7 @@ function Dashboard() {
         offer: 0,
       }
     );
-  }, []);
+  }, [jobs]);
 
   return (
     <>

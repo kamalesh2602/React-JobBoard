@@ -1,13 +1,19 @@
 import { useCallback, useMemo, useState } from "react";
 import JobCard from "../components/JobCard";
+import { useJobs } from "../context/JobContext";
 
-function Jobs({ jobs }) {
+function Jobs() {
+  const { jobs, deleteJob } = useJobs();
+
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
 
-  const deleteJob = useCallback((id) => {
-    console.log("Deleting", id);
-  }, []);
+  const handleDelete = useCallback(
+    (id) => {
+      deleteJob(id);
+    },
+    [deleteJob]
+  );
 
   const filteredJobs = useMemo(() => {
     return jobs.filter((job) => {
@@ -29,14 +35,18 @@ function Jobs({ jobs }) {
 
       <input
         type="text"
-        placeholder="Search company..."
+        placeholder="Search company"
         value={searchTerm}
-        onChange={(e) => setSearchTerm(e.target.value)}
+        onChange={(e) =>
+          setSearchTerm(e.target.value)
+        }
       />
 
       <select
         value={statusFilter}
-        onChange={(e) => setStatusFilter(e.target.value)}
+        onChange={(e) =>
+          setStatusFilter(e.target.value)
+        }
       >
         <option value="All">All</option>
         <option value="Applied">Applied</option>
@@ -50,11 +60,11 @@ function Jobs({ jobs }) {
       {filteredJobs.length === 0 ? (
         <p>No jobs found.</p>
       ) : (
-        filteredJobs.map((job, index) => (
+        filteredJobs.map((job) => (
           <JobCard
-            key={index}
-            company={job.company}
-            onDelete={deleteJob}
+            key={job.id}
+            job={job}
+            onDelete={handleDelete}
           />
         ))
       )}
